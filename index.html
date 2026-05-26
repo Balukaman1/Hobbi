@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1409;
+    --warm: #8B5E3C;
+    --gold: #C9A84C;
+    --rust: #B84A2E;
+    --sand: #D4BFA0;
+    --sage: #6B7B5E;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem; position: sticky; top: 0; z-index: 100;
+    background: var(--cream); border-bottom: 1px solid rgba(139,94,60,0.15);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; letter-spacing: 2px; color: var(--warm); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark); opacity: 0.6; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--warm); }
+
+  .hero {
+    min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 4rem 3rem 4rem 3rem; gap: 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.05; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--warm); }
+  .hero p { font-size: 1.05rem; line-height: 1.75; color: rgba(26,20,9,0.65); max-width: 420px; margin-bottom: 2.5rem; }
+  .cta-row { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--dark); color: var(--cream); padding: 0.85rem 2rem;
+    border: none; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--warm); }
+  .btn-ghost { font-size: 0.85rem; letter-spacing: 1px; color: var(--warm); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; font-family: 'DM Sans', sans-serif; }
+  .btn-ghost:hover { text-decoration: underline; }
+
+  .hero-art { display: flex; justify-content: center; align-items: center; }
+  .guitar-wrap { position: relative; }
+  .guitar-wrap::after {
+    content: ''; position: absolute; inset: -30px;
+    border-radius: 50%; border: 1px dashed rgba(201,168,76,0.3);
+    pointer-events: none;
+  }
+
+  .stats {
+    background: var(--dark); color: var(--cream);
+    display: flex; justify-content: space-around; padding: 2.5rem 3rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.55; margin-top: 0.3rem; display: block; }
+
+  section { padding: 5rem 3rem; }
+  .section-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.15; margin-bottom: 1rem; }
+
+  .chords-section { background: var(--cream); }
+  .chords-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .chord-card {
+    background: white; border: 1px solid rgba(139,94,60,0.12); padding: 1.5rem 1rem;
+    text-align: center; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .chord-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(139,94,60,0.12); }
+  .chord-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+  .chord-card:hover::before { transform: scaleX(1); }
+  .chord-name { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--warm); margin-bottom: 0.5rem; }
+  .chord-type { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; }
+  .chord-diagram { margin: 1rem auto 0; }
+
+  .tips-section { background: #EDE8DE; }
+  .tips-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .tip-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .tip-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .tip-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--sand); line-height: 1; min-width: 2.5rem; }
+  .tip-content h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .tip-content p { font-size: 0.9rem; line-height: 1.65; opacity: 0.65; }
+  .practice-card {
+    background: var(--dark); color: var(--cream); padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .practice-card::before {
+    content: '♩'; position: absolute; right: 1.5rem; bottom: 1.5rem;
+    font-size: 8rem; opacity: 0.06; color: var(--gold); font-family: serif;
+  }
+  .practice-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+  .practice-row { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.9rem; }
+  .practice-row:last-child { border-bottom: none; }
+  .practice-row span:first-child { opacity: 0.6; }
+  .practice-row span:last-child { color: var(--gold); font-weight: 500; }
+
+  .types-section { background: var(--cream); }
+  .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 3rem; border: 1px solid rgba(139,94,60,0.15); }
+  .type-card { padding: 2rem; border-right: 1px solid rgba(139,94,60,0.15); position: relative; }
+  .type-card:last-child { border-right: none; }
+  .type-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .type-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .type-card p { font-size: 0.88rem; line-height: 1.65; opacity: 0.6; }
+  .type-badge { display: inline-block; background: var(--gold); color: var(--dark); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.2rem 0.6rem; margin-bottom: 0.8rem; }
+
+  .cta-section {
+    background: var(--warm); color: var(--cream); text-align: center; padding: 6rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.15); pointer-events: none;
+  }
+  .cta-section::after {
+    content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.1); pointer-events: none;
+  }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1rem; position: relative; }
+  .cta-section p { font-size: 1rem; opacity: 0.75; margin-bottom: 2.5rem; position: relative; }
+  .cta-section .btn-primary { background: var(--cream); color: var(--dark); }
+  .cta-section .btn-primary:hover { background: var(--gold); }
+
+  footer { background: var(--dark); color: var(--cream); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.8rem; opacity: 0.4; letter-spacing: 1px; }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); letter-spacing: 2px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero p { animation-delay: 0.3s; }
+  .cta-row { animation-delay: 0.4s; }
+  .hero-art { animation: fadeUp 0.9s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GITÁR & LÉLEK</div>
+  <ul class="nav-links">
+    <li><a href="#">Akkordok</a></li>
+    <li><a href="#">Tippek</a></li>
+    <li><a href="#">Gitártípusok</a></li>
+    <li><a href="#">Közösség</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">✦ A gitározás öröme</p>
+    <h1>Minden húrban egy <em>történet</em> lakik</h1>
+    <p>A gitározás több mint hobbi — egy életstílus. Legyen szó akusztikus balladákról, elektromos riffekről vagy fingerpicking-ről, itt megtalálod az inspirációt.</p>
+    <div class="cta-row">
+      <button class="btn-primary">Kezdj el tanulni</button>
+      <button class="btn-ghost">↓ Görgets le</button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg width="320" height="400" viewBox="0 0 320 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="160" cy="290" rx="90" ry="100" fill="#8B5E3C" opacity="0.9"/>
+      <ellipse cx="160" cy="230" rx="65" ry="75" fill="#A0714A"/>
+      <ellipse cx="145" cy="270" rx="30" ry="40" fill="rgba(255,255,255,0.06)"/>
+      <circle cx="160" cy="225" r="28" fill="#1A1409"/>
+      <circle cx="160" cy="225" r="24" fill="#2A1E0F"/>
+      <circle cx="160" cy="225" r="20" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      <rect x="135" y="300" width="50" height="8" rx="2" fill="#C9A84C"/>
+      <rect x="149" y="70" width="22" height="165" rx="5" fill="#7A4F2E"/>
+      <line x1="149" y1="120" x2="171" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="149" y1="145" x2="171" y2="145" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="149" y1="168" x2="171" y2="168" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="149" y1="190" x2="171" y2="190" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="149" y1="210" x2="171" y2="210" stroke="#C9A84C" stroke-width="1.5"/>
+      <rect x="143" y="45" width="34" height="35" rx="6" fill="#6B3E22"/>
+      <circle cx="143" cy="55" r="5" fill="#C9A84C"/>
+      <circle cx="143" cy="68" r="5" fill="#C9A84C"/>
+      <circle cx="143" cy="81" r="5" fill="#C9A84C"/>
+      <circle cx="177" cy="55" r="5" fill="#C9A84C"/>
+      <circle cx="177" cy="68" r="5" fill="#C9A84C"/>
+      <circle cx="177" cy="81" r="5" fill="#C9A84C"/>
+      <line x1="151" y1="52" x2="138" y2="390" stroke="#D4BFA0" stroke-width="0.7" opacity="0.6"/>
+      <line x1="155" y1="52" x2="146" y2="390" stroke="#D4BFA0" stroke-width="0.8" opacity="0.6"/>
+      <line x1="159" y1="52" x2="154" y2="390" stroke="#D4BFA0" stroke-width="0.9" opacity="0.6"/>
+      <line x1="163" y1="52" x2="162" y2="390" stroke="#D4BFA0" stroke-width="1.0" opacity="0.6"/>
+      <line x1="167" y1="52" x2="170" y2="390" stroke="#D4BFA0" stroke-width="1.1" opacity="0.6"/>
+      <line x1="171" y1="52" x2="178" y2="390" stroke="#D4BFA0" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="160" cy="200" r="130" stroke="rgba(201,168,76,0.12)" stroke-width="1" fill="none"/>
+      <circle cx="160" cy="200" r="160" stroke="rgba(201,168,76,0.07)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">6</span>
+    <span class="stat-label">Húr, végtelen lehetőség</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">~30</span>
+    <span class="stat-label">Perc naponta elég</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Dalok megtanulhatók</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1</span>
+    <span class="stat-label">Dolog kell: szenvedély</span>
+  </div>
+</div>
+
+<section class="chords-section">
+  <p class="section-tag">✦ Alapok</p>
+  <h2 class="section-title">Az első akkordok,<br>amiket érdemes megtanulni</h2>
+  <div class="chords-grid">
+    <div class="chord-card">
+      <div class="chord-name">Am</div>
+      <div class="chord-type">A-moll</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <circle cx="22" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="34" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="46" cy="22" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="chord-card">
+      <div class="chord-name">G</div>
+      <div class="chord-type">G-dúr</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <circle cx="10" cy="22" r="6" fill="#C9A84C"/>
+        <circle cx="70" cy="22" r="6" fill="#C9A84C"/>
+        <circle cx="58" cy="37" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="chord-card">
+      <div class="chord-name">C</div>
+      <div class="chord-type">C-dúr</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <circle cx="34" cy="22" r="6" fill="#C9A84C"/>
+        <circle cx="22" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="46" cy="52" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="chord-card">
+      <div class="chord-name">Em</div>
+      <div class="chord-type">E-moll</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <circle cx="34" cy="22" r="6" fill="#C9A84C"/>
+        <circle cx="46" cy="22" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="chord-card">
+      <div class="chord-name">D</div>
+      <div class="chord-type">D-dúr</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <circle cx="46" cy="22" r="6" fill="#C9A84C"/>
+        <circle cx="58" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="34" cy="37" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="chord-card">
+      <div class="chord-name">F</div>
+      <div class="chord-type">F-dúr (barre)</div>
+      <svg class="chord-diagram" width="80" height="90" viewBox="0 0 80 90">
+        <line x1="10" y1="15" x2="70" y2="15" stroke="#1A1409" stroke-width="3" stroke-linecap="round"/>
+        <line x1="10" y1="30" x2="70" y2="30" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="45" x2="70" y2="45" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="60" x2="70" y2="60" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="75" x2="70" y2="75" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="10" y1="15" x2="10" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="22" y1="15" x2="22" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="34" y1="15" x2="34" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="46" y1="15" x2="46" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="58" y1="15" x2="58" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <line x1="70" y1="15" x2="70" y2="80" stroke="#8B5E3C" stroke-width="0.8"/>
+        <rect x="10" y="19" width="60" height="12" rx="6" fill="#B84A2E" opacity="0.85"/>
+        <circle cx="34" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="22" cy="37" r="6" fill="#C9A84C"/>
+        <circle cx="34" cy="52" r="6" fill="#C9A84C"/>
+        <circle cx="46" cy="52" r="6" fill="#C9A84C"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="tips-section">
+  <p class="section-tag">✦ Fejlődési tippek</p>
+  <h2 class="section-title">Hogyan haladj előre<br>gyorsabban?</h2>
+  <div class="tips-layout">
+    <div class="tip-list">
+      <div class="tip-item">
+        <div class="tip-num">01</div>
+        <div class="tip-content">
+          <h3>Napi kis adagok</h3>
+          <p>Napi 20-30 perc tudatos gyakorlás hatékonyabb, mint heti egyszer 3 óra. Az izommemória folyamatos ismétlésből épül.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">02</div>
+        <div class="tip-content">
+          <h3>Lassíts le</h3>
+          <p>Ha egy riff hibás tempóban megy, akkor azt a hibát tanulod be. Mindig kezdd lassabban, és csak akkor gyorsíts, ha már tökéletes.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">03</div>
+        <div class="tip-content">
+          <h3>Tanulj dalokat</h3>
+          <p>Ne csak skálázz — tanuld meg kedvenc dalaid. A valódi zenei kontextus motivál, és gyorsabban fejlődsz általa.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">04</div>
+        <div class="tip-content">
+          <h3>Vigyázz az ujjaidra</h3>
+          <p>Az első hetekben az ujjbegyeid érzékenyek lesznek. Ez normális — a bőrkeményedés néhány hét alatt kialakul.</p>
+        </div>
+      </div>
+    </div>
+    <div class="practice-card">
+      <h3>Heti gyakorlási terv</h3>
+      <div class="practice-row"><span>Hétfő</span><span>Akkordváltások · 25 perc</span></div>
+      <div class="practice-row"><span>Kedd</span><span>Skálák & technika · 20 perc</span></div>
+      <div class="practice-row"><span>Szerda</span><span>Dal tanulás · 30 perc</span></div>
+      <div class="practice-row"><span>Csütörtök</span><span>Ritmus & strumming · 20 perc</span></div>
+      <div class="practice-row"><span>Péntek</span><span>Szabad improvizáció · 30 perc</span></div>
+      <div class="practice-row"><span>Szombat</span><span>Teljes dal végigjátszása · 40 perc</span></div>
+      <div class="practice-row"><span>Vasárnap</span><span>Pihenő 🎵</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="types-section">
+  <p class="section-tag">✦ Melyiket válaszd?</p>
+  <h2 class="section-title">A három nagy gitárcsalád</h2>
+  <div class="types-grid">
+    <div class="type-card">
+      <div class="type-badge">Kezdőknek ajánlott</div>
+      <div class="type-icon">🎸</div>
+      <h3>Akusztikus gitár</h3>
+      <p>Erősítő nélkül is megszólal, hordozható és sokoldalú. Tökéletes kezdésnek, folk, pop és country stílusokhoz.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">Rock & Blues</div>
+      <div class="type-icon">⚡</div>
+      <h3>Elektromos gitár</h3>
+      <p>Könnyebb nyomni a húrokat, szélesebb hangzásvilág. Erősítővel végtelen hangszíneket érhetsz el.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">Klasszikus & Fingerpicking</div>
+      <div class="type-icon">🎵</div>
+      <h3>Klasszikus gitár</h3>
+      <p>Nejlon húrok, melegebb hang. Flamenco, klasszikus zene és fingerstyle gitározáshoz ideális választás.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Fogd fel a gitárt, és<br><em style="font-style:italic; color: rgba(255,255,255,0.85);">kezdd el ma!</em></h2>
+  <p>Nem kell semmilyen előzetes zenei tudás — csak egy gitár és a vágy, hogy játssz.</p>
+  <button class="btn-primary">Csatlakozz a közösséghez →</button>
+</section>
+
+<footer>
+  <div class="footer-logo">GITÁR & LÉLEK</div>
+  <p>Minden jog fenntartva · 2025 · Készült szeretettel 🎸</p>
+</footer>
+
+</body>
+</html>
